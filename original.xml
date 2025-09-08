@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="MaterialDataView">
+    <Title>Material Data</Title>
+    <VerticalFlowLayout id="RootLayout" width="100%" height="100%">
+      <Panel id="MaterialDataPanel" title="Material Data" width="Auto" design="Transparent">
+        <FormContainer id="MaterialDataForm" width="100%">
+          <!-- Material Number -->
+          <FormElement id="fe_MaterialNumber">
+            <Label text="Material NUMBER:" labelFor="MaterialNumberInput"/>
+            <HorizontalFlowLayout id="MaterialNumberInputLayout">
+              <InputField id="MaterialNumberInput" value="{/MaterialData/MaterialNumber}" width="200px" />
+              <Button id="MaterialNumberSearchButton" text=" " icon="sap-icon://search" tooltip="Search for Material Number" design="Transparent" onAction="onActionMaterialNumberSearch" />
+            </HorizontalFlowLayout>
+          </FormElement>
+
+          <!-- Created On -->
+          <FormElement id="fe_CreatedOn">
+            <Label text="Created On:" labelFor="CreatedOnInput"/>
+            <InputField id="CreatedOnInput" value="{/MaterialData/CreatedOn}" type="Date" />
+          </FormElement>
+
+          <!-- Created Time and CHECKBOX 1 -->
+          <FormElement id="fe_CreatedTime">
+            <Label text="Created Time:" labelFor="CreatedTimeInput"/>
+            <HorizontalFlowLayout id="CreatedTimeLayout">
+              <InputField id="CreatedTimeInput" value="{/MaterialData/CreatedTime}" type="Time" />
+              <CheckBox id="Checkbox1" text="CHECKBOX 1" checked="{/MaterialData/Checkbox1Selected}" />
+            </HorizontalFlowLayout>
+          </FormElement>
+
+          <!-- Created By -->
+          <FormElement id="fe_CreatedBy">
+            <Label text="Created By:" labelFor="CreatedByInput"/>
+            <InputField id="CreatedByInput" value="{/MaterialData/CreatedBy}" />
+          </FormElement>
+
+          <!-- Material type and CHECKBOX 2 -->
+          <FormElement id="fe_MaterialType">
+            <Label text="Material type:" labelFor="MaterialTypeInput"/>
+            <HorizontalFlowLayout id="MaterialTypeLayout">
+              <InputField id="MaterialTypeInput" value="{/MaterialData/MaterialType}" />
+              <CheckBox id="Checkbox2" text="CHECKBOX 2" checked="{/MaterialData/Checkbox2Selected}" />
+            </HorizontalFlowLayout>
+          </FormElement>
+
+          <!-- Material Group -->
+          <FormElement id="fe_MaterialGroup">
+            <Label text="Material Group:" labelFor="MaterialGroupInput"/>
+            <InputField id="MaterialGroupInput" value="{/MaterialData/MaterialGroup}" />
+          </FormElement>
+
+          <!-- Radio Buttons -->
+          <FormElement id="fe_RadioGroup">
+            <Label text="" /> <!-- No explicit label for the radio group itself -->
+            <RadioButtonGroup id="RadioGroup1" selectedKey="{/MaterialData/SelectedRadioKey}">
+                <RadioButton id="radio1" text="radio1" key="radio1" />
+                <RadioButton id="radio2" text="radio2" key="radio2" />
+                <RadioButton id="radio3" text="radio3" key="radio3" />
+            </RadioButtonGroup>
+          </FormElement>
+        </FormContainer>
+      </Panel>
+
+      <!-- Buttons at the bottom -->
+      <HorizontalFlowLayout id="ActionButtonsLayout" hAlign="Center" width="100%">
+        <Button id="GetButton" text="GET DATA" design="Emphasized" onAction="onActionGetData" />
+        <Button id="ExitButton" text="EXIT" onAction="onActionExit" />
+      </HorizontalFlowLayout>
+
+      <!-- Status/Message Area -->
+      <MessageArea id="MessageArea" visible="true" width="100%" />
+    </VerticalFlowLayout>
+  </View>
+  <Controller name="MaterialDataViewController">
+    <Methods>
+      <Method name="onActionGetData" description="Handles the action for the 'GET DATA' button.">
+        <Parameters/>
+        <Source>
+          <![CDATA[
+            // Example implementation:
+            // IWDMessageManager msgMgr = wdComponentAPI.getMessageManager();
+            // IMaterialDataElement materialData = wdContext.currentMaterialDataElement();
+            //
+            // String materialNumber = materialData.getMaterialNumber();
+            // if (materialNumber == null || materialNumber.trim().isEmpty()) {
+            //   msgMgr.reportMessage("Material Number cannot be empty.", true);
+            //   return;
+            // }
+            //
+            // // Simulate data fetching
+            // // For demonstration, let's just log and show a success message
+            // System.out.println("Fetching data for Material Number: " + materialNumber);
+            // System.out.println("Created On: " + materialData.getCreatedOn());
+            // System.out.println("Created Time: " + materialData.getCreatedTime());
+            // System.out.println("Created By: " + materialData.getCreatedBy());
+            // System.out.println("Material Type: " + materialData.getMaterialType());
+            // System.out.println("Material Group: " + materialData.getMaterialGroup());
+            // System.out.println("Checkbox 1 Selected: " + materialData.getCheckbox1Selected());
+            // System.out.println("Checkbox 2 Selected: " + materialData.getCheckbox2Selected());
+            // System.out.println("Selected Radio: " + materialData.getSelectedRadioKey());
+            //
+            // msgMgr.reportSuccess("Material data for '" + materialNumber + "' processed successfully.");
+          ]]>
+        </Source>
+      </Method>
+      <Method name="onActionExit" description="Handles the action for the 'EXIT' button.">
+        <Parameters/>
+        <Source>
+          <![CDATA[
+            // Example implementation:
+            // IWDMessageManager msgMgr = wdComponentAPI.getMessageManager();
+            // msgMgr.reportWarning("Exiting the application. Any unsaved changes might be lost.");
+            //
+            // // Implement actual exit logic, e.g., navigating back or closing window.
+            // // wdComponentAPI.getWindowManager().sendCloseWindow(wdContext.currentApplicationElement().getWindowName());
+            // // wdComponentAPI.getNavigation().popToPrevious();
+          ]]>
+        </Source>
+      </Method>
+      <Method name="onActionMaterialNumberSearch" description="Handles the action for the Material Number search button.">
+        <Parameters/>
+        <Source>
+          <![CDATA[
+            // Example implementation:
+            // IWDMessageManager msgMgr = wdComponentAPI.getMessageManager();
+            // msgMgr.reportInformation("Material Number search initiated. (Value Help not implemented)");
+            //
+            // // Typically, this would open a value help dialog:
+            // // IWDWindowInfo windowInfo = wdComponentAPI.getComponentInfo().findInWindows("MaterialSearchHelpWindow");
+            // // IWDWindow window = wdComponentAPI.getWindowManager().createWindow(windowInfo);
+            // // window.open();
+          ]]>
+        </Source>
+      </Method>
+      <Method name="onInit" description="Initializes the view with default values upon loading.">
+        <Parameters/>
+        <Source>
+          <![CDATA[
+            // Set default values for input fields, checkboxes, and radio buttons.
+            // IMaterialDataElement materialData = wdContext.currentMaterialDataElement();
+            // materialData.setCreatedTime("00:00:00");
+            // materialData.setCheckbox1Selected(false);
+            // materialData.setCheckbox2Selected(false);
+            // materialData.setSelectedRadioKey("radio1"); // Default selection for radio button group
+          ]]>
+        </Source>
+      </Method>
+    </Methods>
+  </Controller>
+</WebDynpro>

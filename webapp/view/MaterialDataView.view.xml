@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:core="sap.ui.core"
+  xmlns:richtexteditor="sap.ui.richtexteditor"
+  xmlns:viz="sap.viz.ui5"
+  controllerName="preview.app.controller.MaterialDataView"
+  displayBlock="true">
+  <Page title="MaterialDataView" enableScrolling="true">
+    <content>
+      <Page id="page_43zj1kaw" title="MaterialData">
+        <form:SimpleForm id="simpleform_z4onxihl" editable="true" layout="ResponsiveGridLayout">
+          <Button id="button_6mfq37kb" text=" " type="Emphasized"/>
+          <Button id="button_qkucxgao" text="GET DATA" type="Emphasized"/>
+          <Button id="button_hgp9z79z" text="EXIT" type="Emphasized"/>
+        </form:SimpleForm>
+      </Page>
+    </content>
+  </Page>
+</mvc:View>
